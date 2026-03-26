@@ -1,0 +1,22 @@
+<section class="panel">
+  <p class="category">{{product.category}}</p>
+  <h1>{{product.title}}</h1>
+  <p>{{product.description}}</p>
+  <p class="price">{{formatCurrency product.price}}</p>
+  <p>Código: {{product.code}}</p>
+  <p>Stock: {{product.stock}}</p>
+  <p>Disponible: {{#if product.status}}Sí{{else}}No{{/if}}</p>
+
+  <div class="actions">
+    <button
+      type="button"
+      data-action="add-to-cart"
+      data-cid="{{cartId}}"
+      data-pid="{{product._id}}"
+    >
+      Agregar al carrito
+    </button>
+    <a href="/products?cid={{cartId}}">Volver a productos</a>
+    <a href="/carts/{{cartId}}">Ver carrito</a>
+  </div>
+</section>

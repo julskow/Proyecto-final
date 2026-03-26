@@ -1,0 +1,91 @@
+<section class="panel">
+  <h1>Productos</h1>
+  <p class="muted">Carrito activo: <strong>{{cartId}}</strong></p>
+
+  <form class="filters" method="GET" action="/products">
+    <input type="hidden" name="cid" value="{{cartId}}" />
+
+    <label>
+      Filtro (`query`)
+      <select name="query">
+        <option value="" {{#if (eq query "")}}selected{{/if}}>Todos los productos</option>
+        <option value="category:tecnologia" {{#if (eq query "category:tecnologia")}}selected{{/if}}>Tecnología</option>
+        <option value="category:cocina" {{#if (eq query "category:cocina")}}selected{{/if}}>Cocina</option>
+        <option value="category:limpieza" {{#if (eq query "category:limpieza")}}selected{{/if}}>Limpieza</option>
+        <option value="category:hogar" {{#if (eq query "category:hogar")}}selected{{/if}}>Hogar</option>
+        <option value="available" {{#if (eq query "available")}}selected{{/if}}>Solo disponibles</option>
+        <option value="unavailable" {{#if (eq query "unavailable")}}selected{{/if}}>Solo no disponibles</option>
+      </select>
+    </label>
+
+    <label>
+      Orden (`sort`)
+      <select name="sort">
+        <option value="" {{#if (eq sort "")}}selected{{/if}}>Sin ordenar</option>
+        <option value="asc" {{#if (eq sort "asc")}}selected{{/if}}>Precio ascendente</option>
+        <option value="desc" {{#if (eq sort "desc")}}selected{{/if}}>Precio descendente</option>
+      </select>
+    </label>
+
+    <label>
+      Límite (`limit`)
+      <select name="limit">
+        <option value="5" {{#if (eq limit "5")}}selected{{/if}}>5</option>
+        <option value="10" {{#if (eq limit "10")}}selected{{/if}}>10</option>
+        <option value="20" {{#if (eq limit "20")}}selected{{/if}}>20</option>
+        <option value="50" {{#if (eq limit "50")}}selected{{/if}}>50</option>
+      </select>
+    </label>
+
+    <button type="submit">Aplicar</button>
+  </form>
+</section>
+
+{{#if hasProducts}}
+  <section class="grid">
+    {{#each products}}
+      <article class="card">
+        <p class="category">{{this.category}}</p>
+        <h3>{{this.title}}</h3>
+        <p>{{this.description}}</p>
+        <p class="price">{{formatCurrency this.price}}</p>
+        <p>Stock: {{this.stock}}</p>
+        <p>Disponible: {{#if this.status}}Sí{{else}}No{{/if}}</p>
+
+        <div class="actions">
+          <a href="/products/{{this._id}}?cid={{../cartId}}">Ver detalle</a>
+          <button
+            type="button"
+            data-action="add-to-cart"
+            data-cid="{{../cartId}}"
+            data-pid="{{this._id}}"
+          >
+            Agregar al carrito
+          </button>
+        </div>
+      </article>
+    {{/each}}
+  </section>
+{{else}}
+  <section class="panel">
+    <p>No se encontraron productos para esos filtros.</p>
+  </section>
+{{/if}}
+
+<section class="pagination panel">
+  <p>Página {{pagination.page}} de {{pagination.totalPages}}</p>
+
+  <div class="actions">
+    {{#if pagination.hasPrevPage}}
+      <a href="{{pagination.prevLink}}">Anterior</a>
+    {{else}}
+      <span class="disabled">Anterior</span>
+    {{/if}}
+
+    {{#if pagination.hasNextPage}}
+      <a href="{{pagination.nextLink}}">Siguiente</a>
+    {{else}}
+      <span class="disabled">Siguiente</span>
+    {{/if}}
+  </div>
+</section>

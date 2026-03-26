@@ -1,0 +1,79 @@
+<section class="panel">
+  <h1>Carrito {{cartId}}</h1>
+  <a href="/products?cid={{cartId}}">Seguir comprando</a>
+  {{#if hasItems}}
+    <button
+      type="button"
+      class="danger"
+      data-action="clear-cart"
+      data-cid="{{cartId}}"
+    >
+      Vaciar carrito
+    </button>
+  {{/if}}
+</section>
+
+{{#if hasItems}}
+  <section class="panel">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Categoría</th>
+          <th>Precio</th>
+          <th>Cantidad</th>
+          <th>Subtotal</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each items}}
+          <tr>
+            <td>{{this.product.title}}</td>
+            <td>{{this.product.category}}</td>
+            <td>{{formatCurrency this.product.price}}</td>
+            <td>{{this.quantity}}</td>
+            <td>{{formatCurrency this.subtotal}}</td>
+            <td>
+              <div class="row-actions">
+                <input
+                  type="number"
+                  min="1"
+                  step="1"
+                  value="{{this.quantity}}"
+                  class="qty-input"
+                  data-action="quantity-input"
+                  data-cid="{{../cartId}}"
+                  data-pid="{{this.product._id}}"
+                />
+                <button
+                  type="button"
+                  data-action="update-cart-quantity"
+                  data-cid="{{../cartId}}"
+                  data-pid="{{this.product._id}}"
+                >
+                  Actualizar
+                </button>
+                <button
+                  type="button"
+                  class="danger"
+                  data-action="remove-from-cart"
+                  data-cid="{{../cartId}}"
+                  data-pid="{{this.product._id}}"
+                >
+                  Quitar
+                </button>
+              </div>
+            </td>
+          </tr>
+        {{/each}}
+      </tbody>
+    </table>
+
+    <p class="total">Total: {{formatCurrency total}}</p>
+  </section>
+{{else}}
+  <section class="panel">
+    <p>Este carrito no tiene productos.</p>
+  </section>
+{{/if}}
